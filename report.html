@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몬딱 낭푼밥상 설문 리포트</title>
+<meta name="claude:search" content="제주 향토 음식을 소재로 한 타이쿤 게임 설문조사 결과 리포트입니다. 문항별 막대·원형 그래프와 분석, 여행자 유형별 비교, 주관식 응답 묶음, 핵심 인사이트 5가지를 한 페이지에서 볼 수 있습니다. 응답은 점검용 가상 데이터 50건입니다.">
+
+<style>
+  :root{--ink:#1f2a30;--sub:#5d6a70;--line:#dbe7e5;--bg:#f3faf9;--card:#fff;--teal:#1f7a8c;--teal2:#6bb7c4;--orange:#f28c28;--sand:#f6d7a7;--deep:#0f4c5c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Malgun Gothic",system-ui,sans-serif}
+  header{background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff;padding:36px 20px 52px}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:28px}
+  header p{margin:0;opacity:.9}
+  .notice{margin:-28px auto 20px;max-width:980px;padding:0 20px}
+  .notice div{background:#fff3e0;border:1px solid #f4c98c;color:#7a4300;border-radius:12px;padding:12px 16px;font-size:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 auto 20px;max-width:980px;padding:0 20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:26px;color:var(--teal)}
+  .stat span{font-size:13px;color:var(--sub)}
+  section.sum{max-width:980px;margin:0 auto 24px;padding:0 20px}
+  .sumbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+  .sumbox h2{margin:0 0 8px;font-size:18px;color:var(--deep)}
+  .sumbox ul{margin:0;padding-left:20px}
+  .sumbox li{margin:4px 0}
+  .part{max-width:980px;margin:28px auto 8px;padding:0 20px;font-size:20px;color:var(--deep);border-left:6px solid var(--orange);padding-left:14px}
+  .card{max-width:940px;margin:14px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .card .meta{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+  .qn{display:inline-block;background:var(--teal);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:13px}
+  .bars .row{display:grid;grid-template-columns:minmax(120px,38%) 1fr 78px;gap:10px;align-items:center;margin:5px 0;font-size:13.5px}
+  .bars .lab{word-break:keep-all}
+  .bars .track{background:#eaf3f2;border-radius:6px;height:20px;overflow:hidden}
+  .bars .fill{height:100%;background:var(--teal2);border-radius:6px}
+  .bars .row.top .fill{background:var(--teal)}
+  .bars .val{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+  .donutwrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .legend{flex:1;min-width:240px;font-size:13.5px}
+  .legend div{display:flex;align-items:center;gap:8px;margin:4px 0}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+  .legend span.v{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}
+  .analysis{margin-top:12px;padding:10px 14px;background:#f1f8f8;border-radius:10px;border-left:4px solid var(--teal);font-size:14px}
+  .themes .th{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+  .themes .th .h{display:flex;justify-content:space-between;font-weight:700}
+  .themes .th .h em{font-style:normal;color:var(--teal)}
+  .themes .th ul{margin:6px 0 0;padding-left:18px;color:var(--sub);font-size:13.5px}
+  .xleg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}
+  .xleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .xrow{margin:10px 0;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .xlab{font-size:13.5px;font-weight:700;margin-bottom:3px}
+  .xb{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;margin:2px 0}
+  .xt{background:#eaf3f2;border-radius:5px;height:12px;overflow:hidden}
+  .xf{height:100%;border-radius:5px}
+  .xv{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+  .xv small{color:var(--sub)}
+  .ins .in{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}
+  .ins .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .ins h3{margin:0 0 6px;font-size:16px;color:var(--deep)}
+  .ins p{margin:4px 0;font-size:14px}
+  .ins .ev{color:var(--ink)}
+  .ins .ac{background:#fff6ea;border-left:4px solid var(--orange);border-radius:8px;padding:6px 10px}
+  .ins b{color:var(--teal)}
+  .ins .ac b{color:#b45f06}
+  .btns{float:right;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:12px}
+  a.pdfbtn{text-decoration:none;display:inline-block}
+  .pdfbtn{background:#fff;color:var(--deep);border:0;border-radius:999px;padding:8px 18px;font:700 14px "Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .pdfbtn:hover{background:var(--sand)}
+  @page{size:A4;margin:12mm}
+  @media print{
+    .no-print{display:none !important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff;font-size:13px}
+    header{padding:18px 14px 26px;border-radius:0}
+    .notice{margin:-14px auto 12px}
+    .card,.in,.stat,.sumbox,.th,.xrow,.analysis,.row,.xb,.legend>div,.donutwrap,svg{break-inside:avoid;page-break-inside:avoid}
+    .part{break-after:avoid;page-break-after:avoid}
+    .card h3,.card .meta{break-after:avoid;page-break-after:avoid}
+    .card{margin:10px auto;box-shadow:none}
+  }
+  footer{max-width:980px;margin:30px auto 40px;padding:0 20px;font-size:12.5px;color:var(--sub)}
+  @media(max-width:560px){.bars .row{grid-template-columns:1fr 70px}.bars .track{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="btns no-print">
+    <a class="pdfbtn" href="report.docx">Word로 받기</a>
+    <a class="pdfbtn" href="report.xlsx">Excel로 받기</a>
+    <button type="button" class="pdfbtn" onclick="try{window.print()}catch(e){}">PDF로 저장</button>
+  </div>
+  <h1>몬딱 낭푼밥상 설문 리포트</h1>
+  <p>육지와 바다에서 재료를 수확해 제주 음식을 만드는 타이쿤 게임 · 플레이 경험 설문조사 (응답 50건)</p>
+</div></header>
+
+<div class="notice"><div><b>안내:</b> 이 리포트의 응답 50건은 폼 점검용으로 자동 생성한 가상 데이터입니다(응답 시각 12/15 16:37~16:41). 실제 조사 결과가 아니므로 기획 의사결정에 쓰기 전에 실제 응답으로 다시 만들어 주세요.</div></div>
+
+<div class="stats" id="stats"></div>
+
+<section class="sum"><div class="sumbox">
+  <h2>한눈에 보는 핵심 결과</h2>
+  <ul>
+    <li>콘셉트 호감도가 높습니다. "해 보고 싶다" 이상이 72%(36명), 부정 응답은 6%(3명)입니다.</li>
+    <li>큐카드는 "음식의 유래와 얽힌 이야기"를 가장 원하고(40%), 설명 길이는 2~3줄(46%)이 가장 많이 선택됐습니다.</li>
+    <li>방언은 62%가 긍정적이고, 34%는 "뜻 설명이 있다면" 조건을 답해 뜻풀이 장치가 필요합니다.</li>
+    <li>수확은 미니게임(38%), 요리는 레시피 순서 터치(40%), 수집 재미는 도감 완성(46%)이 1순위입니다.</li>
+    <li>수익 모델은 꾸미기·카드 디자인 결제(28%)와 광고 시청 무료(26%)가 가장 많이 받아들여지고, 편의 기능 결제는 6%에 그칩니다.</li>
+  </ul>
+</div></section>
+
+<section class="sum">
+  <h2 class="part" style="margin:0 0 10px;padding-left:14px">핵심 인사이트 5가지</h2>
+  <div class="ins">
+    <div class="in"><div class="no">1</div><div class="bd">
+      <h3>방언은 살리되, 뜻풀이 장치를 함께 넣는다</h3>
+      <p class="ev"><b>근거</b> 방언이 나와도 좋다는 응답 62%(31명), "뜻 설명이 있다면" 34%(17명). 이름을 모르겠거나 낯설다는 응답도 34%(17명)이며, 뜻 설명 조건은 경험 관광객이 50%(15/30명)로 가장 높습니다.</p>
+      <p class="ac"><b>앱 반영</b> 이름과 방언이 처음 나올 때 말풍선 뜻풀이를 띄우고, 도감에 방언 용어집을 둡니다.</p>
+    </div></div>
+    <div class="in"><div class="no">2</div><div class="bd">
+      <h3>큐카드의 핵심 가치는 '이야기'이고, 모으는 재미는 도감이다</h3>
+      <p class="ev"><b>근거</b> 카드에 넣고 싶은 내용 1위가 유래·얽힌 이야기 40%(20명)이고, 설명 길이는 2~3줄 46%·5줄 안팎 32%·더 보기 20%입니다. 수집 재미는 도감 완성 46%(23명)가 1위입니다.</p>
+      <p class="ac"><b>앱 반영</b> 카드 앞면은 2~3줄 요약, 더 보기에 긴 이야기를 두고 도감 진행률과 완성 보상을 눈에 띄게 보여 줍니다.</p>
+    </div></div>
+    <div class="in"><div class="no">3</div><div class="bd">
+      <h3>수확만 미니게임으로, 요리는 간단하게 유지한다</h3>
+      <p class="ev"><b>근거</b> 수확은 미니게임 38%(19명), 요리는 레시피 순서 터치 40%(20명)가 1위입니다. 적당한 1회 플레이는 5~20분이 66%이고, 그만두는 이유 1위가 난이도·대기 시간 28%(14명)입니다.</p>
+      <p class="ac"><b>앱 반영</b> 낚시·물질 같은 수확 미니게임으로 변화를 주고, 요리는 순서 터치로 짧게 끝내며 대기 시간은 최소화합니다.</p>
+    </div></div>
+    <div class="in"><div class="no">4</div><div class="bd">
+      <h3>유료화는 꾸미기·카드 디자인에, 편의 기능 결제는 피한다</h3>
+      <p class="ev"><b>근거</b> 허용하는 수익 모델은 꾸미기·카드 디자인 결제 28%(14명)와 광고 시청 무료 26%(13명)가 1·2위이고, 편의 기능 결제는 6%(3명)뿐입니다. 도민은 꾸미기 결제가 40%(4/10명)로 가장 적극적입니다.</p>
+      <p class="ac"><b>앱 반영</b> 가게 꾸미기와 카드 프레임을 유료 상품으로 두고, 대기 시간 단축은 결제 대신 광고 시청 보상으로 제공합니다.</p>
+    </div></div>
+    <div class="in"><div class="no">5</div><div class="bd">
+      <h3>관광객과 도민의 학습 니즈가 달라, 설명을 건너뛸 수 있게 한다</h3>
+      <p class="ev"><b>근거</b> 제주 음식 학습이 도움이 된다는 응답은 경험 관광객 97%(29/30명)와 계획 중 관광객 100%(10/10명)인데 도민은 50%(5/10명)입니다. "오히려 방해가 된다" 3명이 모두 도민입니다.</p>
+      <p class="ac"><b>앱 반영</b> 이미 아는 설명을 건너뛰는 설정을 두고, 도민에게는 유래 이야기와 정확한 방언 표기를 앞세웁니다.</p>
+    </div></div>
+  </div>
+</section>
+
+<div id="root"></div>
+
+<footer>
+  집계 기준: 응답자 50명. 복수 선택 문항의 비율은 응답자 수(50명) 대비이며 합이 100%를 넘을 수 있습니다. 주관식은 비슷한 내용끼리 묶어 많이 나온 순서로 표시했습니다. 도민 응답이 10명뿐이라 집단 비교는 참고용입니다.
+</footer>
+
+<script>
+const AGG = [{"n":1,"title":"어떤 분이신가요?","kind":"single","options":[{"label":"제주 여행 경험이 있는 관광객","count":30},{"label":"제주 여행을 계획 중인 관광객","count":10},{"label":"제주에 사는 도민(제주 출생)","count":7},{"label":"제주에 사는 도민(타지에서 이주)","count":3}],"unk":0},{"n":2,"title":"연령대를 알려 주세요.","kind":"single","options":[{"label":"10대","count":0},{"label":"20대 초반(20~24세)","count":13},{"label":"20대 후반(25~29세)","count":16},{"label":"30대 초반(30~34세)","count":14},{"label":"30대 후반(35~39세)","count":7},{"label":"40대 이상","count":0}],"unk":0},{"n":3,"title":"제주를 얼마나 자주 방문(또는 거주)하시나요?","kind":"single","options":[{"label":"아직 가 본 적 없음","count":11},{"label":"1~2번 가 봤음","count":12},{"label":"1년에 1~2번 방문","count":12},{"label":"1년에 3번 이상 방문","count":5},{"label":"제주에 거주 중","count":10}],"unk":0},{"n":4,"title":"요리·경영·타이쿤 게임을 해 본 적이 있나요?","kind":"single","options":[{"label":"해 본 적 없음","count":12},{"label":"한두 번 해 봄","count":18},{"label":"가끔 즐김","count":7},{"label":"자주 즐김","count":13}],"unk":0},{"n":5,"title":"모바일 게임을 하루 평균 얼마나 하시나요?","kind":"single","options":[{"label":"거의 하지 않음","count":3},{"label":"30분 미만","count":11},{"label":"30분~1시간","count":17},{"label":"1~2시간","count":9},{"label":"2시간 이상","count":10}],"unk":0},{"n":6,"title":"한 번 접속했을 때 어느 정도 플레이하는 것이 적당한가요?","kind":"single","options":[{"label":"3분 이내","count":10},{"label":"5~10분","count":16},{"label":"10~20분","count":17},{"label":"20분 이상","count":7}],"unk":0},{"n":7,"title":"타이쿤 게임에서 가장 재미있게 느끼는 부분은 무엇인가요? (최대 2개)","kind":"multi","options":[{"label":"재료를 모으고 키우는 재미","count":11},{"label":"요리를 만드는 과정","count":15},{"label":"손님을 응대하고 매출을 올리는 재미","count":16},{"label":"가게를 꾸미고 키우는 성장감","count":15},{"label":"도감·카드 수집","count":11},{"label":"이야기와 캐릭터","count":8}],"unk":0},{"n":8,"title":"\"육지와 바다에서 재료를 수확해 제주 음식을 만드는 타이쿤 게임\"이라는 소개를 듣고 어떤 느낌이 드나요?","kind":"single","options":[{"label":"매우 해 보고 싶다","count":19},{"label":"해 보고 싶다","count":17},{"label":"보통이다","count":11},{"label":"별로 하고 싶지 않다","count":2},{"label":"전혀 하고 싶지 않다","count":1}],"unk":0},{"n":9,"title":"\"몬딱 낭푼밥상\"이라는 이름에서 어떤 느낌이 드나요?","kind":"single","options":[{"label":"푸근하고 정겨운 제주 느낌","count":11},{"label":"재미있고 독특한 느낌","count":15},{"label":"무슨 뜻인지 잘 모르겠음","count":9},{"label":"어렵거나 낯선 느낌","count":8},{"label":"특별한 느낌 없음","count":7}],"unk":0},{"n":10,"title":"게임 속에 제주 방언(몬딱, 낭푼, 혼저옵서예 등)이 나오면 어떨 것 같나요?","kind":"single","options":[{"label":"제주다워서 좋다","count":20},{"label":"재미 요소로 괜찮다","count":11},{"label":"뜻 설명이 있다면 괜찮다","count":17},{"label":"이해하기 어려워 불편하다","count":1},{"label":"관심 없다","count":1}],"unk":0},{"n":11,"title":"재료를 수확하는 방식은 어떤 것이 가장 재미있을 것 같나요?","kind":"single","options":[{"label":"화면을 터치해 간단히 수확","count":10},{"label":"미니게임(낚시, 물질 등)으로 수확","count":19},{"label":"자동으로 자라고 수확 시간만 기다리기","count":7},{"label":"지역(한라산 중산간, 바다 등)을 돌아다니며 탐험","count":9},{"label":"잘 모르겠음","count":5}],"unk":0},{"n":12,"title":"게임에서 만나고 싶은 제주의 재료를 모두 선택해 주세요. (복수 선택)","kind":"multi","options":[{"label":"한라봉·감귤","count":29},{"label":"흑돼지","count":29},{"label":"갈치·옥돔","count":19},{"label":"전복·소라·성게","count":19},{"label":"보말·미역·톳","count":19},{"label":"메밀·무","count":13},{"label":"고사리·마늘","count":12},{"label":"오메기·보리","count":14}],"unk":0},{"n":13,"title":"계절이나 날씨에 따라 수확할 수 있는 재료가 바뀌는 방식은 어떤가요?","kind":"single","options":[{"label":"제주의 제철 재료를 알 수 있어 좋다","count":25},{"label":"재미있지만 너무 복잡하지 않았으면 좋겠다","count":14},{"label":"필요 없고 언제든 수확할 수 있으면 좋겠다","count":3},{"label":"잘 모르겠다","count":8}],"unk":0},{"n":14,"title":"음식을 만드는 과정은 어떤 방식이 좋을까요?","kind":"single","options":[{"label":"재료만 있으면 바로 완성","count":1},{"label":"레시피 순서대로 간단히 터치","count":20},{"label":"불 조절 등 요리 미니게임","count":14},{"label":"재료 조합을 직접 실험하며 발견","count":11},{"label":"잘 모르겠음","count":4}],"unk":0},{"n":15,"title":"음식을 만들면 얻는 \"큐카드\"에는 어떤 내용이 있으면 좋을까요? (최대 2개)","kind":"multi","options":[{"label":"음식 이름과 사진·일러스트","count":6},{"label":"음식의 유래와 얽힌 이야기","count":20},{"label":"재료와 만드는 법","count":5},{"label":"어디서 먹을 수 있는지(실제 맛집·지역)","count":9},{"label":"제주 방언 이름과 뜻","count":5},{"label":"퀴즈·재미있는 한마디","count":5}],"unk":0},{"n":16,"title":"큐카드의 향토 음식 설명은 어느 정도 길이가 적당한가요?","kind":"single","options":[{"label":"한 줄 요약","count":1},{"label":"2~3줄","count":23},{"label":"짧은 이야기(5줄 안팎)","count":16},{"label":"자세한 설명(더 보기 형태)","count":10}],"unk":0},{"n":17,"title":"큐카드를 모으는 재미를 높여 주는 요소는 무엇일까요? (최대 2개)","kind":"multi","options":[{"label":"등급(일반·희귀 등)이 있는 카드","count":8},{"label":"카드를 모아 도감 완성","count":23},{"label":"완성하면 주는 보상","count":8},{"label":"카드 꾸미기·전시","count":11},{"label":"친구와 카드 자랑·교환","count":11},{"label":"카드가 실제 제주 정보와 연결","count":11}],"unk":0},{"n":18,"title":"게임을 하며 제주 음식에 대해 새로 알게 되는 것이 도움이 될까요?","kind":"single","options":[{"label":"매우 도움이 된다","count":29},{"label":"어느 정도 도움이 된다","count":15},{"label":"큰 관심은 없다","count":3},{"label":"오히려 방해가 된다","count":3}],"unk":0},{"n":19,"title":"게임을 오래 즐기게 만드는 요소는 무엇일까요? (최대 2개)","kind":"multi","options":[{"label":"매일 접속 보상","count":12},{"label":"계절·명절 한정 이벤트","count":19},{"label":"새로운 음식과 큐카드 추가","count":7},{"label":"가게 확장과 업그레이드","count":10},{"label":"친구와의 협동·경쟁","count":13},{"label":"스토리 진행","count":9}],"unk":0},{"n":20,"title":"게임을 그만두게 되는 가장 큰 이유는 무엇일까요? (최대 2개)","kind":"multi","options":[{"label":"반복 플레이가 지루해서","count":11},{"label":"과금 압박이 커서","count":7},{"label":"광고가 너무 많아서","count":6},{"label":"난이도·대기 시간 때문에","count":14},{"label":"새로운 콘텐츠가 부족해서","count":12}],"unk":0},{"n":21,"title":"어떤 방식의 수익 모델까지 허용할 수 있나요? (최대 2개)","kind":"multi","options":[{"label":"완전 무료 + 광고 시청","count":13},{"label":"광고 제거용 1회 결제","count":5},{"label":"꾸미기·카드 디자인 결제","count":14},{"label":"대기 시간 단축 등 편의 기능 결제","count":3},{"label":"유료 패키지(처음 한 번 구매)","count":5},{"label":"결제는 하지 않음","count":10}],"unk":0},{"n":22,"title":"게임과 실제 제주를 연결한다면 어떤 것이 끌리나요? (최대 2개)","kind":"multi","options":[{"label":"제휴 식당·카페 할인 쿠폰","count":12},{"label":"제주 특산물 응모·경품","count":9},{"label":"게임 속 음식을 파는 실제 가게 안내","count":11},{"label":"제주 여행 코스·로컬 맛집 추천","count":13},{"label":"제주 문화 체험 프로그램 연결","count":2},{"label":"실제 혜택은 필요 없음","count":3}],"unk":0}];
+const OPEN = {"q24":{"answered":43,"themes":[{"theme":"큐카드 수집·공유","count":9,"examples":["큐카드 설명이 이야기처럼 읽혀서 좋았으면 좋겠어요.","카드 일러스트가 예쁘면 모으고 싶어질 것 같아요.","도감 모으는 재미가 있으면 오래 할 것 같아요."]},{"theme":"언어·번역·쉬운 설명","count":8,"examples":["번역과 쉬운 설명이 있으면 좋겠어요.","An English or Japanese language option would help a lot.","설명이 너무 어렵지 않고 쉬운 말이면 좋겠어요."]},{"theme":"여행 준비·코스 연계","count":5,"examples":["여행 가기 전에 해 보면 코스 짜는 데 도움이 될 것 같아요."]},{"theme":"과금·광고 부담 완화","count":5,"examples":["아이와 함께 해도 괜찮게 광고와 결제 부담이 적었으면 좋겠습니다.","밸런스 있게 과금이 적었으면 합니다."]},{"theme":"정확한 고증·방언 표기","count":5,"examples":["제주 방언 표기와 뜻이 정확하면 좋겠습니다.","제주 사람이 봐도 어색하지 않은 고증이 중요할 것 같아요."]},{"theme":"아이와 함께 즐기기","count":3,"examples":["여행 전에 아이와 같이 해 보기 좋을 것 같아요."]},{"theme":"분위기·추천·기타","count":3,"examples":["게임이 재미있으면 지인들에게도 추천하고 싶어요.","분위기가 따뜻하고 힐링되는 느낌이면 좋겠어요.","혼자서도 충분히 즐길 수 있는 구성이면 좋겠습니다."]},{"theme":"우리 동네 가게 연계","count":3,"examples":["우리 동네 가게와 연결되는 이벤트가 있으면 좋겠습니다."]},{"theme":"협동 콘텐츠","count":2,"examples":["같이 하는 협동 콘텐츠를 더 키워 주세요."]}]},"q23":{"answered":43,"themes":[{"theme":"향토 음식·재료 소재","count":18,"examples":["고사리, 자리돔, 멜국 같은 동네 음식도 나왔으면 좋겠습니다.","한라산 소주 안주 같은 술상 음식도 나오면 웃길 것 같아요.","보말칼국수나 성게미역국처럼 바다에서 나는 재료로 만드는 음식이요."]},{"theme":"제주 문화·이야기 담기","count":10,"examples":["Please include the story behind each dish with simple explanations.","혼자 가기 좋은 국숫집이나 해녀 식당 이야기를 담아 주세요.","명절 때 먹던 상차림 이야기가 있으면 의미 있을 것 같아요."]},{"theme":"아이·가족과 함께하는 학습","count":5,"examples":["아이가 재료 이름을 배울 수 있으면 좋겠어요.","아이들도 같이 볼 수 있는 향토 음식 이야기가 있으면 좋겠어요."]},{"theme":"함께 즐기는 협동 모드","count":5,"examples":["커플이 같이 하는 협동 요리 모드가 있으면 좋겠어요."]},{"theme":"짧게 즐기는 플레이","count":3,"examples":["이동하면서 짧게 할 수 있는 게임이면 좋겠어요."]},{"theme":"언어·번역 지원","count":2,"examples":["한국어가 서툴러서 영어 설명도 있으면 좋겠습니다."]}]}};
+const XTAB = {"groups":[{"name":"경험 관광객","n":30},{"name":"계획 중 관광객","n":10},{"name":"도민","n":10}],"questions":[{"n":8,"title":"\"육지와 바다에서 재료를 수확해 제주 음식을 만드는 타이쿤 게임\"이라는 소개를 듣고 어떤 느낌이 드나요?","kind":"single","options":[{"label":"매우 해 보고 싶다","counts":{"경험 관광객":11,"계획 중 관광객":5,"도민":3}},{"label":"해 보고 싶다","counts":{"경험 관광객":11,"계획 중 관광객":2,"도민":4}},{"label":"보통이다","counts":{"경험 관광객":6,"계획 중 관광객":3,"도민":2}},{"label":"별로 하고 싶지 않다","counts":{"경험 관광객":1,"계획 중 관광객":0,"도민":1}},{"label":"전혀 하고 싶지 않다","counts":{"경험 관광객":1,"계획 중 관광객":0,"도민":0}}]},{"n":10,"title":"게임 속에 제주 방언(몬딱, 낭푼, 혼저옵서예 등)이 나오면 어떨 것 같나요?","kind":"single","options":[{"label":"제주다워서 좋다","counts":{"경험 관광객":10,"계획 중 관광객":5,"도민":5}},{"label":"재미 요소로 괜찮다","counts":{"경험 관광객":4,"계획 중 관광객":3,"도민":4}},{"label":"뜻 설명이 있다면 괜찮다","counts":{"경험 관광객":15,"계획 중 관광객":1,"도민":1}},{"label":"이해하기 어려워 불편하다","counts":{"경험 관광객":1,"계획 중 관광객":0,"도민":0}},{"label":"관심 없다","counts":{"경험 관광객":0,"계획 중 관광객":1,"도민":0}}]},{"n":15,"title":"음식을 만들면 얻는 \"큐카드\"에는 어떤 내용이 있으면 좋을까요? (최대 2개)","kind":"multi","options":[{"label":"음식 이름과 사진·일러스트","counts":{"경험 관광객":4,"계획 중 관광객":1,"도민":1}},{"label":"음식의 유래와 얽힌 이야기","counts":{"경험 관광객":13,"계획 중 관광객":2,"도민":5}},{"label":"재료와 만드는 법","counts":{"경험 관광객":3,"계획 중 관광객":2,"도민":0}},{"label":"어디서 먹을 수 있는지(실제 맛집·지역)","counts":{"경험 관광객":4,"계획 중 관광객":3,"도민":2}},{"label":"제주 방언 이름과 뜻","counts":{"경험 관광객":4,"계획 중 관광객":0,"도민":1}},{"label":"퀴즈·재미있는 한마디","counts":{"경험 관광객":2,"계획 중 관광객":2,"도민":1}}]},{"n":18,"title":"게임을 하며 제주 음식에 대해 새로 알게 되는 것이 도움이 될까요?","kind":"single","options":[{"label":"매우 도움이 된다","counts":{"경험 관광객":20,"계획 중 관광객":7,"도민":2}},{"label":"어느 정도 도움이 된다","counts":{"경험 관광객":9,"계획 중 관광객":3,"도민":3}},{"label":"큰 관심은 없다","counts":{"경험 관광객":1,"계획 중 관광객":0,"도민":2}},{"label":"오히려 방해가 된다","counts":{"경험 관광객":0,"계획 중 관광객":0,"도민":3}}]},{"n":21,"title":"어떤 방식의 수익 모델까지 허용할 수 있나요? (최대 2개)","kind":"multi","options":[{"label":"완전 무료 + 광고 시청","counts":{"경험 관광객":11,"계획 중 관광객":2,"도민":0}},{"label":"광고 제거용 1회 결제","counts":{"경험 관광객":4,"계획 중 관광객":1,"도민":0}},{"label":"꾸미기·카드 디자인 결제","counts":{"경험 관광객":7,"계획 중 관광객":3,"도민":4}},{"label":"대기 시간 단축 등 편의 기능 결제","counts":{"경험 관광객":1,"계획 중 관광객":1,"도민":1}},{"label":"유료 패키지(처음 한 번 구매)","counts":{"경험 관광객":3,"계획 중 관광객":0,"도민":2}},{"label":"결제는 하지 않음","counts":{"경험 관광객":4,"계획 중 관광객":3,"도민":3}}]},{"n":22,"title":"게임과 실제 제주를 연결한다면 어떤 것이 끌리나요? (최대 2개)","kind":"multi","options":[{"label":"제휴 식당·카페 할인 쿠폰","counts":{"경험 관광객":7,"계획 중 관광객":2,"도민":3}},{"label":"제주 특산물 응모·경품","counts":{"경험 관광객":3,"계획 중 관광객":4,"도민":2}},{"label":"게임 속 음식을 파는 실제 가게 안내","counts":{"경험 관광객":7,"계획 중 관광객":1,"도민":3}},{"label":"제주 여행 코스·로컬 맛집 추천","counts":{"경험 관광객":8,"계획 중 관광객":3,"도민":2}},{"label":"제주 문화 체험 프로그램 연결","counts":{"경험 관광객":2,"계획 중 관광객":0,"도민":0}},{"label":"실제 혜택은 필요 없음","counts":{"경험 관광객":3,"계획 중 관광객":0,"도민":0}}]}]};
+const N = 50;
+
+// 문항별 그래프 종류, 정렬 여부, 분석 문구
+const META = {
+  1:{part:'1부. 기본 정보',chart:'donut',keep:true,note:'관광객 40명(80%)과 도민 10명(20%)이 응답했고, 관광객 중 여행 경험자가 30명으로 가장 많습니다. 도민 응답이 적어 집단 간 비교는 참고용으로 봐야 합니다.'},
+  2:{chart:'bar',keep:true,note:'20대가 29명(58%), 30대가 21명(42%)으로 타깃 연령대에 모두 들어옵니다. 20대 후반(32%)이 가장 많고 10대·40대 이상 응답은 없습니다.'},
+  3:{chart:'bar',keep:true,note:'제주를 1~2번 가 본 사람과 1년에 1~2번 방문하는 사람이 각 24%로 가장 많고, 거주자는 20%입니다. 아직 가 보지 않은 응답자도 22%여서 여행 전 이용 가능성을 함께 검토할 수 있습니다.'},
+  4:{part:'2부. 게임 이용 습관',chart:'donut',keep:true,note:'타이쿤 경험자가 76%(38명)이고 "자주 즐김"도 26%입니다. 미경험자가 24%라, 처음 하는 사람도 따라올 수 있는 튜토리얼이 필요합니다.'},
+  5:{chart:'bar',keep:true,note:'하루 30분~1시간이 34%로 가장 많고, 1시간 이상 하는 사람도 38%입니다. 거의 하지 않는 사람은 6%뿐이라 모바일 게임 이용 습관이 있는 집단입니다.'},
+  6:{chart:'bar',keep:true,note:'적당한 1회 플레이 시간은 10~20분(34%)과 5~10분(32%)이 대부분으로, 5~20분이 66%를 차지합니다. 3분 이내를 원하는 사람도 20%여서 짧게 끊어 즐길 수 있는 구조가 필요합니다.'},
+  7:{chart:'bar',note:'손님 응대·매출(32%), 요리 과정(30%), 가게 꾸미기·성장(30%)이 비슷하게 나뉘어 한 가지 요소로 쏠리지 않습니다. 도감·카드 수집은 22%, 이야기와 캐릭터는 16%로 상대적으로 낮습니다.'},
+  8:{part:'3부. 게임 콘셉트 평가',chart:'bar',keep:true,note:'"해 보고 싶다" 이상이 72%(36명)이고 "전혀 하고 싶지 않다"는 1명뿐입니다. 관광객 72.5%, 도민 70%로 두 집단의 호감도가 비슷합니다.'},
+  9:{chart:'donut',keep:true,note:'"재미있고 독특한 느낌"(30%)과 "푸근하고 정겨운 느낌"(22%)이 긍정 반응의 52%를 이룹니다. 반면 뜻을 모르겠거나 낯설다는 응답이 34%여서, 이름 풀이를 곁들여야 합니다.'},
+  10:{chart:'donut',keep:true,note:'"제주다워서 좋다"와 "재미 요소로 괜찮다"가 62%이고, "뜻 설명이 있다면 괜찮다"가 34%입니다. 불편하거나 관심 없다는 응답은 4%에 그치므로, 방언은 쓰되 뜻풀이를 함께 제공하는 방향이 맞습니다.'},
+  11:{part:'4부. 재료 수확',chart:'bar',note:'미니게임(낚시, 물질 등) 수확이 38%로 가장 많습니다. 터치 수확(20%), 탐험(18%), 자동 수확(14%) 순이며, 육지와 바다를 나눠 수확 방식을 다르게 설계해 볼 만합니다.'},
+  12:{chart:'bar',note:'한라봉·감귤과 흑돼지가 각 58%로 가장 인기이고, 갈치·옥돔, 전복·소라·성게, 보말·미역·톳이 각 38%로 뒤따릅니다. 고사리·마늘(24%)과 메밀·무(26%)는 낮아 초기 수확 재료의 우선순위를 정하는 데 참고할 수 있습니다.'},
+  13:{chart:'donut',keep:true,note:'계절·날씨에 따라 재료가 바뀌는 방식에 78%가 긍정적입니다(제철 재료를 알 수 있어 좋다 50%, 복잡하지 않으면 좋다 28%). 필요 없다는 응답은 6%뿐이라, 도입하되 복잡도를 낮춰야 합니다.'},
+  14:{part:'5부. 요리와 큐카드',chart:'bar',note:'레시피 순서대로 터치하는 방식이 40%로 가장 많고, 불 조절 미니게임(28%)과 재료 조합 실험(22%)이 뒤를 잇습니다. 바로 완성되는 방식은 2%뿐이라 최소한의 조작 과정은 필요합니다.'},
+  15:{chart:'bar',note:'"음식의 유래와 얽힌 이야기"가 40%로 압도적 1위이고 관광객 37.5%, 도민 50%로 두 집단이 같은 결과입니다. 그다음은 실제 맛집·지역 정보(18%)이며 방언 이름·퀴즈·만드는 법·이름 사진은 각 10~12%에 그칩니다.'},
+  16:{chart:'donut',keep:true,note:'2~3줄이 46%, 짧은 이야기(5줄 안팎)가 32%이며 "더 보기" 형태는 20%입니다. 카드 첫 화면은 2~3줄로 두고, 자세한 이야기는 펼쳐 보게 하는 구성이 가장 많은 응답을 담습니다.'},
+  17:{chart:'bar',note:'카드를 모아 도감을 완성하는 구성이 46%로 가장 높습니다. 카드 꾸미기·전시, 친구와 자랑·교환, 실제 제주 정보 연결이 각 22%로 같아, 도감 시스템을 중심으로 부가 기능을 얹는 설계가 알맞습니다.'},
+  18:{chart:'donut',keep:true,note:'88%(44명)가 제주 음식을 새로 알게 되는 것이 도움이 된다고 답했습니다. "오히려 방해가 된다"는 3명 모두 도민이어서, 이미 아는 내용을 건너뛸 수 있는 옵션을 고려해 볼 수 있습니다.'},
+  19:{part:'6부. 장기 플레이와 수익 모델',chart:'bar',note:'계절·명절 한정 이벤트가 38%로 가장 많고, 친구와의 협동·경쟁이 26%, 매일 접속 보상이 24%입니다. 새로운 음식·큐카드 추가는 14%로 가장 낮아, 콘텐츠 추가보다 이벤트가 더 큰 유인으로 보입니다.'},
+  20:{chart:'bar',note:'이탈 이유는 난이도·대기 시간(28%), 새 콘텐츠 부족(24%), 반복 플레이 지루함(22%) 순입니다. 과금 압박(14%)과 광고(12%)는 상대적으로 낮아 플레이 흐름과 반복 구조 개선이 먼저입니다.'},
+  21:{chart:'bar',note:'꾸미기·카드 디자인 결제(28%)와 광고 시청 무료(26%)를 가장 많이 받아들입니다. 대기 시간 단축 등 편의 기능 결제는 6%뿐이고 결제를 하지 않겠다는 응답이 20%입니다.'},
+  22:{chart:'bar',note:'제주 여행 코스·맛집 추천(26%), 제휴 식당 할인 쿠폰(24%), 게임 속 음식을 파는 실제 가게 안내(22%)가 비슷하게 나뉩니다. 문화 체험 프로그램 연결은 4%로 낮습니다. 관광객은 코스·맛집 추천을, 도민은 쿠폰과 실제 가게 안내를 더 많이 골랐습니다.'}
+};
+
+const PALETTE = ['#1f7a8c','#f28c28','#6bb7c4','#f6c26b','#0f4c5c','#b5dbe1','#c96a1c'];
+const pct = c => (c / N * 100);
+const fmt = c => `${c}명 · ${pct(c).toFixed(0)}%`;
+
+function barsHTML(q, keep) {
+  let opts = q.options.map(o => ({...o}));
+  if (!keep) opts.sort((a, b) => b.count - a.count);
+  const max = Math.max(...opts.map(o => o.count), 1);
+  const top = Math.max(...opts.map(o => o.count));
+  return '<div class="bars">' + opts.map(o => `
+    <div class="row${o.count === top ? ' top' : ''}">
+      <div class="lab">${o.label}</div>
+      <div class="track"><div class="fill" style="width:${o.count / max * 100}%"></div></div>
+      <div class="val">${fmt(o.count)}</div>
+    </div>`).join('') + '</div>';
+}
+
+function donutHTML(q) {
+  const opts = q.options.filter(o => o.count > 0);
+  const total = opts.reduce((s, o) => s + o.count, 0);
+  const R = 62, C = 2 * Math.PI * R;
+  let off = 0, arcs = '';
+  opts.forEach((o, i) => {
+    const len = o.count / total * C;
+    arcs += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${PALETTE[i % PALETTE.length]}" stroke-width="26"
+      stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"><title>${o.label}: ${o.count}명</title></circle>`;
+    off += len;
+  });
+  const legend = opts.map((o, i) => `<div><i style="background:${PALETTE[i % PALETTE.length]}"></i>${o.label}<span class="v">${fmt(o.count)}</span></div>`).join('');
+  return `<div class="donutwrap"><svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="원형 그래프">${arcs}
+    <text x="80" y="76" text-anchor="middle" font-size="12" fill="#5d6a70">응답자</text>
+    <text x="80" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2a30">${total}명</text></svg>
+    <div class="legend">${legend}</div></div>`;
+}
+
+function themesHTML(d) {
+  return '<div class="themes">' + d.themes.map((t, i) => `
+    <div class="th"><div class="h"><span>${i + 1}. ${t.theme}</span><em>${t.count}건</em></div>
+    <ul>${t.examples.map(e => `<li>${e}</li>`).join('')}</ul></div>`).join('') + '</div>';
+}
+
+const root = document.getElementById('root');
+let html = '';
+AGG.forEach(q => {
+  const m = META[q.n];
+  if (m.part) html += `<h2 class="part">${m.part}</h2>`;
+  const chart = m.chart === 'donut' ? donutHTML(q) : barsHTML(q, !!m.keep);
+  html += `<div class="card"><h3><span class="qn">Q${q.n}</span>${q.title}</h3>
+    <div class="meta">${q.kind === 'multi' ? '복수 선택 · 응답자 50명 대비 비율' : '단일 선택 · 응답자 50명'}</div>
+    ${chart}<div class="analysis">${m.note}</div></div>`;
+});
+html += `<h2 class="part">7부. 자유 의견</h2>`;
+html += `<div class="card"><h3><span class="qn">Q23</span>게임에서 꼭 만나고 싶은 제주 음식이나 이야기가 있다면 적어 주세요.</h3>
+  <div class="meta">주관식 · ${OPEN.q23.answered}명 응답 · 비슷한 내용끼리 묶어 많은 순으로 정렬</div>${themesHTML(OPEN.q23)}
+  <div class="analysis">향토 음식·재료 소재(18건)와 제주 문화·이야기(10건)가 응답의 65%를 차지합니다. 고사리·자리돔·멜국, 해녀·명절 상차림처럼 도민과 가족 세대가 아는 소재가 구체적으로 제안됐고, 아이와 함께 배우는 용도와 협동 모드도 각 5건입니다.</div></div>`;
+html += `<div class="card"><h3><span class="qn">Q24</span>"몬딱 낭푼밥상"에 바라는 점이나 아쉬운 점이 있다면 자유롭게 적어 주세요.</h3>
+  <div class="meta">주관식 · ${OPEN.q24.answered}명 응답 · 비슷한 내용끼리 묶어 많은 순으로 정렬</div>${themesHTML(OPEN.q24)}
+  <div class="analysis">큐카드 수집·공유(9건)와 언어·번역·쉬운 설명(8건)이 가장 많고, 여행 준비 연계, 과금·광고 부담 완화, 정확한 고증이 각 5건으로 뒤따릅니다. 외국인 관광객 지원과 쉬운 설명은 기획서에 반영 여부를 정해야 할 항목입니다.</div></div>`;
+// 공유 링크로 열었을 때는 업로드된 파일 주소를 사용 (내 컴퓨터에서 열면 옆의 파일을 사용)
+if (location.protocol !== 'file:') {
+  const BLOB = {'report.docx': '/_blob/37ed9b020dfafb356de1a7229b0662fa', 'report.xlsx': '/_blob/d4cfdf9c2f8e59b7a8774113c2f170fa'};
+  document.querySelectorAll('a.pdfbtn').forEach(a => { const k = a.getAttribute('href'); if (BLOB[k]) a.setAttribute('href', BLOB[k]); });
+}
+// ---- 부록: 여행자 유형별 비교 ----
+const GCOL = ['#1f7a8c', '#f28c28', '#8c6bb1'];
+const XNOTE = {
+  8: '"해 보고 싶다" 이상은 경험 관광객 73%, 계획 중 관광객 70%, 도민 70%로 세 유형이 비슷해, 콘셉트 호감은 유형에 크게 좌우되지 않습니다.',
+  10: '"뜻 설명이 있다면 괜찮다"는 경험 관광객이 50%인 반면 계획 중 관광객과 도민은 각 10%입니다. 계획 중 관광객과 도민은 50%가 "제주다워서 좋다"를 골라, 뜻풀이 장치는 특히 여행을 마친 관광객에게 필요해 보입니다.',
+  15: '"음식의 유래와 얽힌 이야기"는 도민 50%, 경험 관광객 43%가 골랐고 계획 중 관광객은 20%입니다. 계획 중 관광객은 실제 맛집·지역 정보(30%)에 상대적으로 관심이 큽니다.',
+  18: '제주 음식 학습이 "도움이 된다"는 경험 관광객 97%, 계획 중 관광객 100%인 데 비해 도민은 50%입니다. "오히려 방해가 된다" 3명이 모두 도민이어서, 도민에게는 이미 아는 설명을 건너뛰는 선택지가 필요합니다.',
+  21: '광고 시청 무료를 받아들이는 비율은 경험 관광객 37%, 계획 중 관광객 20%, 도민 0%입니다. 꾸미기·카드 디자인 결제는 도민 40%, 계획 중 관광객 30%, 경험 관광객 23%로 도민이 가장 적극적입니다.',
+  22: '여행 코스·맛집 추천은 계획 중 관광객 30%, 경험 관광객 27%, 도민 20%입니다. 특산물 응모·경품은 계획 중 관광객(40%)이, 게임 속 음식을 파는 실제 가게 안내는 도민(30%)이 가장 높게 골랐습니다.'
+};
+function xtabHTML(x) {
+  const g = XTAB.groups;
+  const legend = '<div class="xleg">' + g.map((gr, i) => `<span><i style="background:${GCOL[i]}"></i>${gr.name} (${gr.n}명)</span>`).join('') + '</div>';
+  const rows = x.options.map(o => `<div class="xrow"><div class="xlab">${o.label}</div><div class="xbars">` +
+    g.map((gr, i) => { const c = o.counts[gr.name]; const p = c / gr.n * 100;
+      return `<div class="xb"><div class="xt"><div class="xf" style="width:${p}%;background:${GCOL[i]}"></div></div><div class="xv">${p.toFixed(0)}% <small>(${c}명)</small></div></div>`; }).join('') +
+    '</div></div>').join('');
+  return legend + rows;
+}
+html += '<h2 class="part">부록. 여행자 유형별 비교</h2>';
+html += '<div class="card"><div class="meta">응답자를 Q1 기준으로 경험 관광객(' + XTAB.groups[0].n + '명), 계획 중 관광객(' + XTAB.groups[1].n + '명), 도민(' + XTAB.groups[2].n + '명)으로 나눠, 각 유형 안에서 선택한 비율을 비교합니다. 유형별 인원이 10~30명이라 차이는 경향으로만 봐 주세요.</div></div>';
+XTAB.questions.forEach(x => {
+  html += `<div class="card"><h3><span class="qn">Q${x.n}</span>${x.title}</h3>
+    <div class="meta">${x.kind === 'multi' ? '복수 선택 · 각 유형 응답자 대비 비율' : '단일 선택 · 각 유형 응답자 대비 비율'}</div>
+    ${xtabHTML(x)}<div class="analysis">${XNOTE[x.n]}</div></div>`;
+});
+root.innerHTML = html;
+
+// 상단 통계 카드
+const q = n => AGG.find(x => x.n === n);
+const cnt = (n, lab) => q(n).options.find(o => o.label === lab).count;
+const stats = [
+  ['50명', '응답자 수'],
+  ['80%', '관광객 비율(40명)'],
+  ['100%', '20·30대 응답자'],
+  [Math.round((cnt(8,'매우 해 보고 싶다')+cnt(8,'해 보고 싶다'))/N*100)+'%', '콘셉트 "해 보고 싶다" 이상'],
+  [Math.round((cnt(18,'매우 도움이 된다')+cnt(18,'어느 정도 도움이 된다'))/N*100)+'%', '제주 음식 학습 "도움 된다"']
+];
+document.getElementById('stats').innerHTML = stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+</script>
+</body>
+</html>
