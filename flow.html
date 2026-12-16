@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 길동무 메뉴 구조도</title>
+<meta name="claude:search" content="제주 여행 도우미 앱 '제주 길동무'의 메뉴 구조도입니다. 가운데 '지금' 홈에서 여행 상황 4개로 뻗어 나가는 방사형 마인드맵이며, 꼭 필요한 기능은 실선, 있으면 좋은 기능은 점선으로 구분합니다.">
+<style>
+  :root{--ink:#1f2a30;--sub:#5d6a70;--teal:#1f7a8c;--deep:#0f4c5c;--line:#dbe7e5;--bg:#f3faf9;--orange:#f28c28}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Malgun Gothic",system-ui,sans-serif}
+  header{background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff;padding:28px 20px 34px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  h1{margin:0 0 4px;font-size:26px}
+  header p{margin:0;opacity:.9;font-size:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 12px;margin:-18px auto 18px;max-width:1000px}
+  .scroll{overflow-x:auto}
+  svg.main{width:100%;min-width:760px;height:auto;display:block}
+  .legend svg{flex:none}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--sub);padding:4px 12px 0}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .why{max-width:1000px;margin:0 auto 14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px}
+  .why h2{margin:0 0 6px;font-size:17px;color:var(--deep)}
+  .why p{margin:4px 0}
+  footer{max-width:1000px;margin:0 auto 36px;padding:0 20px;font-size:12.5px;color:var(--sub)}
+  .duo{max-width:1000px;margin:20px auto 0;padding:0 20px;display:grid;gap:18px}
+  .panel{min-width:0}
+  .panel .card{margin:0 0 14px;max-width:none}
+  .panel .why{margin:0 0 14px;max-width:none}
+  .ph{margin:0 0 8px;font-size:18px;color:var(--deep)}
+  .ph small{font-weight:400;color:var(--sub);font-size:13px;margin-left:8px}
+  .cmp{max-width:1000px;margin:18px auto 14px;padding:0 20px}
+  @media(min-width:1500px){.cmp{max-width:1780px}}
+  .cmpbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;overflow-x:auto}
+  .cmpbox h2{margin:0 0 8px;font-size:18px;color:var(--deep)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:#e6f1ef}
+  td.a{background:#f7fcfc} td.b{background:#fffaf2}
+  .rec{margin-top:12px;padding:10px 14px;background:#fff6ea;border-left:4px solid var(--orange);border-radius:8px}
+  .cmp .card{margin:0 0 14px;max-width:none}
+  .pt{margin:0;padding-left:0;list-style:none}
+  .pt li{display:flex;gap:12px;margin:10px 0}
+  .pt .rb{flex:none;width:26px;height:26px;border-radius:50%;background:#d93025;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .pt b.r{color:#b3261e}
+  .redbox{fill:#fdecea;stroke:#d93025;stroke-width:3}
+  .edge{fill:none;stroke:#5d6a70;stroke-width:2.2}
+  .ext{fill:#6a4c93}
+  .pt .pb{flex:none;width:30px;height:26px;border-radius:13px;background:#6a4c93;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12.5px}
+  .pt b.p{color:#4b2f78}
+  .persona{background:#f4effb;border:1px solid #d9cdee;border-radius:12px;padding:12px 16px;margin-bottom:10px}
+  .persona h3{margin:0 0 4px;font-size:16px;color:#4b2f78}
+  .persona p{margin:3px 0;font-size:14px}
+  .root{fill:#0f4c5c}
+  .tab{fill:#fff;stroke:#0f4c5c;stroke-width:2.5}
+  .must{fill:#1f7a8c}
+  .nice{fill:#fff;stroke:#1f7a8c;stroke-width:2;stroke-dasharray:7 5}
+  .sub{fill:#e3f1f4;stroke:#1f7a8c;stroke-width:1.5}
+  .t{font-family:"Malgun Gothic",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>제주 길동무 메뉴 구조도와 이용 흐름</h1>
+  <p>'꼭 필요' 기능 4개를 중심으로, 김서연(경험 관광객)이 여행 상황에 따라 쓰는 확정 메뉴 구성</p>
+</div></header>
+
+<main class="duo">
+<section class="panel">
+<h2 class="ph">상황을 고르는 허브 <small>방사형 마인드맵 · 여행 상황으로 나눈 구성</small></h2>
+<div class="card">
+<div class="scroll">
+<svg class="main" viewBox="0 0 1000 610" role="img" aria-label="제주 길동무 메뉴 구조도 B안: 가운데 홈에서 상황 4개로 퍼지는 방사형">
+  <!-- 중심 → 상황 가지 -->
+  <g fill="none" stroke="#9db8bd" stroke-width="2.5">
+    <path d="M452 262 C 430 210 400 190 375 156"/>
+    <path d="M452 358 C 430 410 400 430 375 464"/>
+    <path d="M548 262 C 570 210 600 190 625 156"/>
+    <path d="M548 358 C 570 410 600 430 625 464"/>
+    <!-- 가지 → 잎 -->
+    <path d="M290 130 C 270 130 270 84 250 84"/>
+    <path d="M290 490 H250"/>
+    <path d="M710 130 C 730 130 730 64 750 64"/>
+    <path d="M710 490 H750"/>
+    <path d="M870 88 V100"/>
+  </g>
+  <g fill="none" stroke="#9db8bd" stroke-width="2.5" stroke-dasharray="6 5">
+    <path d="M290 130 C 270 130 270 174 250 174"/>
+    <path d="M710 130 C 730 130 730 194 750 194"/>
+  </g>
+
+  <!-- 중심 -->
+  <circle class="root" cx="500" cy="310" r="74"/>
+  <text class="t" x="500" y="304" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">지금</text>
+  <text class="t" x="500" y="328" text-anchor="middle" fill="#cfe7ec" font-size="13">상황별 홈</text>
+  <text class="t" x="500" y="412" text-anchor="middle" font-size="12" fill="#5d6a70">앱을 열면 시간·날씨에 맞는 상황이 먼저 뜹니다</text>
+
+  <!-- 상황 가지 4개 -->
+  <g>
+    <rect class="tab" x="290" y="104" width="170" height="52" rx="14"/>
+    <text class="t" x="375" y="124" text-anchor="middle" font-size="11.5" fill="#5d6a70">여행 전 · 아침</text>
+    <text class="t" x="375" y="145" text-anchor="middle" font-size="16" font-weight="700" fill="#0f4c5c">일정 짜는 중</text>
+    <rect class="tab" x="290" y="464" width="170" height="52" rx="14"/>
+    <text class="t" x="375" y="484" text-anchor="middle" font-size="11.5" fill="#5d6a70">비·바람이 올 때</text>
+    <text class="t" x="375" y="505" text-anchor="middle" font-size="16" font-weight="700" fill="#0f4c5c">계획이 틀어짐</text>
+    <rect class="tab" x="540" y="104" width="170" height="52" rx="14"/>
+    <text class="t" x="625" y="124" text-anchor="middle" font-size="11.5" fill="#5d6a70">식당에서 · 먹는 중</text>
+    <text class="t" x="625" y="145" text-anchor="middle" font-size="16" font-weight="700" fill="#0f4c5c">먹는 중</text>
+    <rect class="tab" x="540" y="464" width="170" height="52" rx="14"/>
+    <text class="t" x="625" y="484" text-anchor="middle" font-size="11.5" fill="#5d6a70">여행 후 · 쉬는 시간</text>
+    <text class="t" x="625" y="505" text-anchor="middle" font-size="16" font-weight="700" fill="#0f4c5c">다녀온 뒤</text>
+  </g>
+
+  <!-- 잎: 왼쪽 -->
+  <rect class="must" x="10" y="60" width="240" height="48" rx="12"/>
+  <circle cx="36" cy="84" r="13" fill="#fff"/><text class="t" x="36" y="89" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a8c">5</text>
+  <text class="t" x="58" y="90" font-size="15" font-weight="700" fill="#fff">동선 자동 짜기</text>
+
+  <rect class="nice" x="10" y="150" width="240" height="48" rx="12"/>
+  <circle cx="36" cy="174" r="13" fill="#fff" stroke="#1f7a8c" stroke-width="1.5"/><text class="t" x="36" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a8c">7</text>
+  <text class="t" x="58" y="180" font-size="15" font-weight="700" fill="#0f4c5c">맛집·코스·쿠폰 연계</text>
+
+  <rect class="must" x="10" y="466" width="240" height="48" rx="12"/>
+  <circle cx="36" cy="490" r="13" fill="#fff"/><text class="t" x="36" y="495" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a8c">6</text>
+  <text class="t" x="58" y="496" font-size="15" font-weight="700" fill="#fff">날씨 맞춤 대안 일정</text>
+
+  <!-- 잎: 오른쪽 -->
+  <rect class="must" x="750" y="40" width="240" height="48" rx="12"/>
+  <circle cx="776" cy="64" r="13" fill="#fff"/><text class="t" x="776" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a8c">1</text>
+  <text class="t" x="798" y="70" font-size="15" font-weight="700" fill="#fff">음식 이야기 카드</text>
+
+  <rect class="must" x="778" y="100" width="212" height="48" rx="12"/>
+  <circle cx="802" cy="124" r="13" fill="#fff"/><text class="t" x="802" y="129" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a8c">2</text>
+  <text class="t" x="822" y="130" font-size="14" font-weight="700" fill="#fff">방언 말풍선 뜻풀이</text>
+
+  <rect class="nice" x="750" y="170" width="240" height="48" rx="12"/>
+  <circle cx="776" cy="194" r="13" fill="#fff" stroke="#1f7a8c" stroke-width="1.5"/><text class="t" x="776" y="199" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a8c">3</text>
+  <text class="t" x="798" y="200" font-size="14" font-weight="700" fill="#0f4c5c">설명 건너뛰기·맞춤 모드</text>
+
+  <rect class="nice" x="750" y="466" width="240" height="48" rx="12"/>
+  <circle cx="776" cy="490" r="13" fill="#fff" stroke="#1f7a8c" stroke-width="1.5"/><text class="t" x="776" y="495" text-anchor="middle" font-size="14" font-weight="700" fill="#1f7a8c">4</text>
+  <text class="t" x="798" y="496" font-size="15" font-weight="700" fill="#0f4c5c">음식 도감·스탬프</text>
+
+  <!-- 외국인 여행자용 추가 메뉴 (보라) -->
+  <g fill="none" stroke="#a58bd0" stroke-width="2.5">
+    <path d="M500 70 V236"/>
+    <path d="M290 130 C 270 130 270 262 250 262"/>
+    <path d="M710 130 C 730 130 730 262 750 262"/>
+  </g>
+  <rect class="ext" x="390" y="18" width="220" height="52" rx="12"/>
+  <text class="t" x="500" y="39" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">언어 설정 · Language</text>
+  <text class="t" x="500" y="58" text-anchor="middle" font-size="11" fill="#e8dff5">첫 실행에서 고르고 언제든 변경</text>
+  <rect class="ext" x="10" y="236" width="240" height="52" rx="12"/>
+  <text class="t" x="130" y="257" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">한글 보여 주기 카드</text>
+  <text class="t" x="130" y="276" text-anchor="middle" font-size="11" fill="#e8dff5">택시·가게에 이름을 크게 보여요</text>
+  <rect class="ext" x="750" y="236" width="240" height="52" rx="12"/>
+  <text class="t" x="870" y="257" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">음식·방언 영어 설명</text>
+  <text class="t" x="870" y="276" text-anchor="middle" font-size="11" fill="#e8dff5">뜻풀이와 발음을 함께</text>
+
+  <text class="t" x="500" y="590" text-anchor="middle" font-size="12" fill="#5d6a70">나중에 넣을 기능(8·9·10번)은 알맞은 상황 가지에 잎을 하나 더 붙이면 됩니다.</text>
+</svg>
+</div>
+<div class="legend">
+  <span><svg width="34" height="16" viewBox="0 0 34 16"><rect x="1" y="1" width="32" height="14" rx="4" fill="#1f7a8c"/></svg>꼭 필요 (실선, 4개)</span>
+  <span><svg width="34" height="16" viewBox="0 0 34 16"><rect x="1" y="1" width="32" height="14" rx="4" fill="#fff" stroke="#1f7a8c" stroke-width="2" stroke-dasharray="6 4"/></svg>있으면 좋음 (점선, 3개)</span>
+  <span><svg width="28" height="16" viewBox="0 0 28 16"><circle cx="8" cy="8" r="7" fill="#1f7a8c"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">1</text></svg>번호는 기능목록.md의 기능 번호</span>
+  <span><svg width="34" height="16" viewBox="0 0 34 16"><rect x="1" y="1" width="32" height="14" rx="4" fill="#6a4c93"/></svg>외국인 여행자용 추가 메뉴 (보라, 3개)</span>
+</div>
+</div>
+<div class="why"><h2>왜 이렇게 구성했나요?</h2>
+  <p>탭 대신 <b>여행 상황</b>(일정 짜는 중, 계획이 틀어짐, 먹는 중, 다녀온 뒤)을 중심에 두고, 가운데 "지금" 화면에서 상황별로 뻗어 나가는 <b>방사형 마인드맵</b>으로 그렸습니다. 서연은 기능 이름을 찾는 사람이 아니라 "지금 비 오는데 어떡하지"처럼 상황으로 생각하기 때문입니다.</p>
+  <p>꼭 필요 4개가 각자 자기 상황에 한 번씩만 들어가 중복이 없고, 앱이 시간·날씨를 보고 알맞은 상황을 먼저 띄워 주면 메뉴를 고르는 단계가 사라집니다.</p>
+</div>
+</section>
+</main>
+
+<div class="cmp">
+<h2 class="ph">이용 흐름도 <small>김서연 · 여행 둘째 날 아침, 비가 오는 상황 → 오늘 일정을 정할 때까지</small></h2>
+<div class="card">
+<div class="scroll">
+<svg class="main" viewBox="0 0 1000 680" role="img" aria-label="이용 흐름도: 앱 열기에서 오늘 일정 확정까지, 선택 지점 2곳과 헤맬 지점 3곳">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5d6a70"/></marker></defs>
+
+  <!-- 연결선 -->
+  <g class="edge" marker-end="url(#ah)">
+    <path d="M140 74 V118" marker-end="url(#ah)"/>
+    <path d="M140 180 V220" marker-end="url(#ah)"/>
+    <path d="M220 270 H298" marker-end="url(#ah)"/>
+    <path d="M140 318 V368" marker-end="url(#ah)"/>
+    <path d="M240 400 H400 V302" marker-end="url(#ah)"/>
+    <path d="M500 270 H578" marker-end="url(#ah)"/>
+    <path d="M690 300 V350" marker-end="url(#ah)"/>
+    <path d="M610 400 H430 V478" marker-end="url(#ah)"/>
+    <path d="M690 448 V478" marker-end="url(#ah)"/>
+    <path d="M770 400 H915 V478" marker-end="url(#ah)"/>
+    <path d="M530 508 H588" marker-end="url(#ah)"/>
+    <path d="M690 536 V594" marker-end="url(#ah)"/>
+    <path d="M915 536 V620 H842" marker-end="url(#ah)"/>
+  </g>
+  <g class="t" font-size="12.5" fill="#5d6a70">
+    <text x="259" y="258" text-anchor="middle">맞아요</text>
+    <text x="150" y="349">아니에요</text>
+    <text x="520" y="390" text-anchor="middle">일부만 교체</text>
+    <text x="698" y="468">전체 수락</text>
+    <text x="842" y="390" text-anchor="middle">원래대로</text>
+  </g>
+
+  <!-- 시작 -->
+  <rect x="40" y="30" width="200" height="44" rx="22" fill="#f28c28"/>
+  <text class="t" x="140" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">둘째 날 아침 · 비가 와요</text>
+
+  <!-- 화면 -->
+  <rect class="must" x="40" y="120" width="200" height="60" rx="12"/>
+  <text class="t" x="140" y="146" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">앱 열기 → '지금' 홈</text>
+  <text class="t" x="140" y="166" text-anchor="middle" font-size="11.5" fill="#d8eef2">시간·날씨로 상황을 먼저 띄움</text>
+
+  <rect class="redbox" x="40" y="370" width="200" height="60" rx="12"/>
+  <text class="t" x="140" y="396" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8a1c14">상황 직접 고르기</text>
+  <text class="t" x="140" y="416" text-anchor="middle" font-size="11.5" fill="#8a1c14">4개 중 하나를 눌러요</text>
+
+  <rect class="must" x="300" y="240" width="200" height="60" rx="12"/>
+  <text class="t" x="400" y="266" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">'계획이 틀어짐' 화면</text>
+  <text class="t" x="400" y="286" text-anchor="middle" font-size="11.5" fill="#d8eef2">원래 일정 + 비 영향 표시</text>
+
+  <rect class="must" x="580" y="240" width="220" height="60" rx="12"/>
+  <text class="t" x="690" y="266" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">대안 일정 제안 (6번)</text>
+  <text class="t" x="690" y="286" text-anchor="middle" font-size="11.5" fill="#d8eef2">실내 위주 2~3개안</text>
+
+  <rect class="must" x="330" y="480" width="200" height="56" rx="12"/>
+  <text class="t" x="430" y="505" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">교체할 장소 고르기</text>
+  <text class="t" x="430" y="525" text-anchor="middle" font-size="11.5" fill="#d8eef2">하나씩 바꿔요</text>
+
+  <rect class="redbox" x="590" y="480" width="200" height="56" rx="12"/>
+  <text class="t" x="690" y="505" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8a1c14">동선 자동 재계산 (5번)</text>
+  <text class="t" x="690" y="525" text-anchor="middle" font-size="11.5" fill="#8a1c14">이동 시간·영업시간 반영</text>
+
+  <rect class="must" x="850" y="480" width="130" height="56" rx="12"/>
+  <text class="t" x="915" y="505" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">원래 일정 유지</text>
+  <text class="t" x="915" y="525" text-anchor="middle" font-size="11.5" fill="#d8eef2">비 경고만 표시</text>
+
+  <!-- 선택 지점(마름모) -->
+  <polygon class="redbox" points="140,222 220,270 140,318 60,270"/>
+  <text class="t" x="140" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#8a1c14">추천 상황이</text>
+  <text class="t" x="140" y="283" text-anchor="middle" font-size="13" font-weight="700" fill="#8a1c14">맞나요?</text>
+  <polygon class="redbox" points="690,352 770,400 690,448 610,400"/>
+  <text class="t" x="690" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#8a1c14">어떻게</text>
+  <text class="t" x="690" y="413" text-anchor="middle" font-size="13" font-weight="700" fill="#8a1c14">할까요?</text>
+
+  <!-- 끝 -->
+  <rect x="540" y="596" width="300" height="48" rx="24" fill="#2e7d32"/>
+  <text class="t" x="690" y="626" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">오늘 일정 확정 ✔</text>
+
+  <!-- 헤맬 지점 배지 -->
+  <g class="t" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">
+    <circle cx="66" cy="238" r="12" fill="#d93025"/><text x="66" y="243">1</text>
+    <circle cx="228" cy="376" r="12" fill="#d93025"/><text x="228" y="381">1</text>
+    <circle cx="764" cy="368" r="12" fill="#d93025"/><text x="764" y="373">2</text>
+    <circle cx="780" cy="488" r="12" fill="#d93025"/><text x="780" y="493">3</text>
+  </g>
+  <!-- 외국인 여행자가 막히는 곳 (보라) -->
+  <g class="t" font-weight="700" font-size="11.5" fill="#fff" text-anchor="middle">
+    <rect x="216" y="104" width="34" height="22" rx="11" fill="#6a4c93"/><text x="233" y="119">E1</text>
+    <rect x="478" y="224" width="34" height="22" rx="11" fill="#6a4c93"/><text x="495" y="239">E2</text>
+    <rect x="782" y="224" width="34" height="22" rx="11" fill="#6a4c93"/><text x="799" y="239">E3</text>
+    <rect x="772" y="524" width="34" height="22" rx="11" fill="#6a4c93"/><text x="789" y="539">E4</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><svg width="34" height="16" viewBox="0 0 34 16"><rect x="1" y="1" width="32" height="14" rx="4" fill="#1f7a8c"/></svg>화면</span>
+  <span><svg width="34" height="20" viewBox="0 0 34 20"><polygon points="17,1 33,10 17,19 1,10" fill="#fdecea" stroke="#d93025" stroke-width="2"/></svg>선택 지점</span>
+  <span><svg width="34" height="16" viewBox="0 0 34 16"><rect x="1" y="1" width="32" height="14" rx="4" fill="#fdecea" stroke="#d93025" stroke-width="2.5"/></svg>헤맬 만한 곳 (빨강)</span>
+  <span><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#d93025"/><text x="11" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text></svg>번호는 아래 표의 헤맬 지점</span>
+  <span><svg width="34" height="22" viewBox="0 0 34 22"><rect x="0" y="0" width="34" height="22" rx="11" fill="#6a4c93"/><text x="17" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">E1</text></svg>외국인 여행자가 막히는 곳</span>
+</div>
+</div>
+
+<div class="why"><h2>헤맬 만한 지점 3곳과 고치는 방법</h2>
+  <ul class="pt">
+    <li><span class="rb">1</span><div><b class="r">상황 선택 (홈 → 상황 화면)</b> — 아침이라 앱이 "일정 짜는 중"을 먼저 띄우면 비 오는 상황으로 들어가는 입구를 못 찾고, 상황 이름("계획이 틀어짐")이 서연이 하는 말과 다를 수 있습니다.<br><b>고치는 방법:</b> 날씨가 나쁜 날은 홈 맨 위에 "오늘 비 와요 · 대안 일정 보기" 배너를 가장 먼저 보여 주고, 상황 이름을 "비 오는데 일정 어떡하죠?"처럼 말투로 씁니다.</div></li>
+    <li><span class="rb">2</span><div><b class="r">대안을 받은 뒤 선택 (전체 수락 / 일부 교체 / 유지)</b> — 세 선택지의 차이가 한눈에 안 보이고 비교 기준(이동 시간, 실내 여부)이 없으면 결정이 늦어집니다.<br><b>고치는 방법:</b> "이 대안으로 정하기"를 큰 기본 버튼 하나로 두고 나머지는 작게 보여 주며, 안마다 이동 시간과 실내·실외 표시를 붙입니다.</div></li>
+    <li><span class="rb">3</span><div><b class="r">동선 재계산 (5번)</b> — 이미 예약한 식당이나 렌터카 반납 시간처럼 앱이 모르는 제약이 있으면 대안이 현실과 어긋나 서연이 처음부터 다시 고민하게 됩니다.<br><b>고치는 방법:</b> 재계산 전에 "정해진 일정이 있나요?"를 한 번 묻고, 고정한 일정은 잠금 표시를 해서 바꾸지 않습니다.</div></li>
+  </ul>
+  <p style="font-size:13px;color:var(--sub)">이 헤맬 지점은 설계 단계에서 예상한 것입니다. 실제 사용자 테스트로 확인한 것이 아니며, 서연의 불편 상황(설문지 기반 가설)과 B안 구조에서 추정했습니다.</p>
+</div>
+</div>
+
+<div class="cmp">
+<h2 class="ph">외국인 여행자로 따라가 보기 <small>같은 흐름도에서 막히는 곳(보라 E1~E4)과 추가한 메뉴</small></h2>
+<div class="why">
+  <div class="persona">
+    <h3>Emma Carter (27세) — 첫 제주 여행, 영국인 프리랜서 디자이너</h3>
+    <p><b>상황:</b> 4박 5일 중 둘째 날 아침, 비가 옵니다. 한국어는 거의 못 하고 영어로 생활하며, 렌터카 없이 택시와 버스로 다닙니다. 숙소에서 오늘 일정을 다시 짜려고 앱을 엽니다.</p>
+    <p style="font-size:12.5px;color:#5d6a70"><b>주의:</b> 이 인물은 설문 근거가 없는 가설입니다. 리포트의 응답자는 모두 한국어 설문 응답자이고 외국인 응답이 없습니다. 기획서의 확장 대상("외국인")과 다국어 기능 후보에서 가져왔습니다.</p>
+  </div>
+  <h2>Emma가 막히는 곳 4곳</h2>
+  <ul class="pt">
+    <li><span class="pb">E1</span><div><b class="p">앱 열기 — 언어를 고를 수 없음</b><br>첫 화면과 "지금" 홈이 한국어뿐이면 어떤 상황이 떠 있는지조차 알 수 없어 흐름이 시작되지 않습니다. 가장 치명적인 곳입니다.<br><b>필요한 메뉴:</b> <b>언어 설정</b>(첫 실행에서 선택, 홈에서 언제든 변경)</div></li>
+    <li><span class="pb">E2</span><div><b class="p">상황 확인과 선택 — 상황 이름이 번역투</b><br>"계획이 틀어짐"을 그대로 번역하면 뜻이 어색하고, 홈의 "오늘 비 와요" 배너도 한국어면 읽지 못합니다.<br><b>필요한 메뉴:</b> <b>언어 설정</b> + 상황 이름을 영어 말투로 따로 씀("Rain plan: change today's route")</div></li>
+    <li><span class="pb">E3</span><div><b class="p">대안 일정 제안 — 장소 이름이 한글뿐</b><br>실내 대안(카페, 박물관, 식당)이 한글 이름만 있으면 지도에서 찾기 어렵고, 택시 기사에게 목적지를 말하지 못합니다. 영업·예약 정보도 한국어뿐이면 비교가 안 됩니다.<br><b>필요한 메뉴:</b> <b>한글 보여 주기 카드</b>(장소 이름·주소를 한글로 크게 보여 줌) + 장소 이름 영어·한글 병기</div></li>
+    <li><span class="pb">E4</span><div><b class="p">동선 재계산 후 이동 — 이동 안내와 식당 메뉴가 낯섦</b><br>재계산된 동선의 버스·택시 안내가 한국어이면 따라가지 못하고, 점심 식당에서는 제주 음식과 방언 이름을 이해하지 못합니다.<br><b>필요한 메뉴:</b> <b>한글 보여 주기 카드</b>(택시·식당 직원용) + <b>음식·방언 영어 설명</b>(뜻풀이와 발음)</div></li>
+  </ul>
+  <h2>추가한 메뉴 3개 <small style="font-weight:400;color:var(--sub)">(메뉴 구조도의 보라색 상자)</small></h2>
+  <table>
+    <tr><th>메뉴</th><th>위치</th><th>하는 일</th><th>풀어 주는 곳</th></tr>
+    <tr><td><b>언어 설정 · Language</b></td><td>가운데 "지금" 홈에 바로 연결 (모든 화면 공통)</td><td>첫 실행에서 언어를 고르고, 홈에서 언제든 바꾼다. 화면·알림·상황 이름을 그 언어로 보여 준다.</td><td>E1, E2</td></tr>
+    <tr><td><b>한글 보여 주기 카드</b></td><td>"일정 짜는 중" 가지</td><td>장소 이름과 주소를 한글로 크게 띄워 택시 기사나 가게 직원에게 보여 준다. 영어·한글 병기.</td><td>E3, E4</td></tr>
+    <tr><td><b>음식·방언 영어 설명</b></td><td>"먹는 중" 가지 (이야기 카드 옆)</td><td>음식 이야기 카드와 방언 말풍선(1·2번)을 영어 설명과 발음 안내로 함께 보여 준다.</td><td>E4</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--sub);margin-top:10px">3개 모두 외국인 여행자 가설에서 나온 것이라 우선순위는 "있으면 좋음"과 같은 수준에서 시작합니다. 외국인 여행자가 주요 대상으로 확정되면 언어 설정을 꼭 필요 기능으로 올려야 합니다(없으면 앱을 시작할 수 없기 때문).</p>
+</div>
+</div>
+
+<footer>근거: docs/기능목록.md · docs/페르소나.md. 5번·6번은 설문 근거가 가설이라 실제 여행자 설문으로 확인이 필요합니다. 리포트의 응답은 AI가 만든 가상 데이터입니다.</footer>
+</body>
+</html>
